@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google &amp; Lead Readiness Check | AtlasBizNow</title>
+  <meta name="description" content="45 seconds, 6 taps. See your lead-readiness score, the monthly revenue at risk from missed calls and unanswered inquiries, and which of the four ABN conversion rails closes each gap.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      background-color: #070a11; color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: clip;
+    }
+    .glow { position: absolute; top: -140px; left: 50%; transform: translateX(-50%); width: 900px; max-width: 100%; height: 520px;
+      background: radial-gradient(circle, rgba(217,119,6,.17) 0%, rgba(37,99,235,.08) 50%, transparent 70%); pointer-events: none; z-index: 0; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+    /* header */
+    .top-nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .brand img { height: 46px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .es-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.35); color: #6ee7b7; padding: 7px 13px; border-radius: 999px; font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .nav-phone { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.38); color: #fbbf24; padding: 8px 15px; border-radius: 999px; font-size: .86rem; font-weight: 700; text-decoration: none; }
+    .nav-phone:hover { background: rgba(245,158,11,.2); }
+    /* hero */
+    .hero { padding: 54px 0 26px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.38); color: #fbbf24; padding: 7px 17px; border-radius: 999px; font-size: .76rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 5.6vw, 3.15rem); line-height: 1.14; font-weight: 800; margin: 20px auto 14px; max-width: 860px; color: #fff; }
+    h1 .gold { color: #f59e0b; }
+    .hero p { color: #94a3b8; font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 640px; margin: 0 auto; }
+    .hero .meta { color: #64748b; font-size: .84rem; margin-top: 14px; }
+    /* card */
+    .panel { background: #0d1220; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: clamp(20px, 3.5vw, 38px); box-shadow: 0 30px 70px -40px rgba(0,0,0,.9); }
+    .panel h2 { font-size: 1.18rem; margin: 0 0 4px; font-weight: 800; color: #fff; }
+    .panel .step-sub { color: #94a3b8; font-size: .9rem; margin: 0 0 16px; }
+    .progress { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 24px; }
+    .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width .25s ease; }
+    /* niche picker */
+    .niche-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .niche-btn { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #e2e8f0; border-radius: 14px; padding: 16px 8px; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; text-align: center; transition: all .16s ease; }
+    .niche-btn:hover { border-color: rgba(245,158,11,.55); }
+    .niche-btn[aria-pressed="true"] { border-color: #f59e0b; background: rgba(245,158,11,.15); color: #fbbf24; }
+    .niche-note { color: #64748b; font-size: .82rem; margin-top: 12px; }
+    /* questions */
+    .q { display: none; padding: 6px 0 2px; }
+    .q.active { display: block; animation: qIn .28s ease; }
+    @keyframes qIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .q-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .q-num { color: #f59e0b; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .q h3 { font-size: clamp(1.1rem, 2.4vw, 1.35rem); margin: 6px 0 16px; font-weight: 800; line-height: 1.3; color: #fff; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .opt { text-align: left; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.04); color: #e2e8f0; border-radius: 14px; padding: 14px 16px; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all .16s ease; min-height: 54px; }
+    .opt:hover { border-color: rgba(245,158,11,.55); }
+    .opt .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); flex: none; display: grid; place-items: center; }
+    .opt[aria-checked="true"] { border-color: #f59e0b; background: rgba(245,158,11,.13); color: #fff; }
+    .opt[aria-checked="true"] .dot { border-color: #f59e0b; }
+    .opt[aria-checked="true"] .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .q-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; }
+    .back-btn { background: none; border: 1px solid rgba(255,255,255,.14); color: #94a3b8; border-radius: 10px; padding: 9px 16px; font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
+    .back-btn:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+    .q-hint { color: #64748b; font-size: .8rem; }
+    /* results */
+    #results { display: none; margin-top: 26px; scroll-margin-top: 16px; }
+    #results.show { display: block; animation: qIn .35s ease; }
+    .score-grid { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
+    .ring-wrap { text-align: center; }
+    .ring { width: 176px; height: 176px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; position: relative;
+      background: conic-gradient(#f59e0b calc(var(--p) * 1%), rgba(255,255,255,.08) 0); }
+    .ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #0d1220; }
+    .ring-inner { position: relative; z-index: 1; }
+    .ring .num { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; font-weight: 800; color: #fff; line-height: 1; }
+    .ring .den { color: #64748b; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+    .score-label { display: inline-block; margin-top: 12px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; background: rgba(245,158,11,.14); color: #fbbf24; border: 1px solid rgba(245,158,11,.35); }
+    .leak-box { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.3); border-radius: 16px; padding: 20px 22px; }
+    .leak-box .kick { color: #fca5a5; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .leak-box .amount { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 800; color: #f87171; line-height: 1.1; margin: 6px 0 2px; }
+    .leak-box .amount span { font-size: .95rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; color: #fecaca; }
+    .leak-box .assume { color: #94a3b8; font-size: .78rem; line-height: 1.5; margin: 8px 0 0; }
+    /* rail cards */
+    .rails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .rail { border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); border-radius: 16px; padding: 16px 18px; }
+    .rail-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .rail-name { font-weight: 800; font-size: .95rem; color: #fff; }
+    .pill { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+    .pill.ok { background: rgba(16,185,129,.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+    .pill.gap { background: rgba(239,68,68,.12); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+    .pill.mid { background: rgba(245,158,11,.12); color: #fbbf24; border: 1px solid rgba(245,158,11,.35); }
+    .rail p { color: #94a3b8; font-size: .83rem; margin: 8px 0 0; line-height: 1.5; }
+    .rail .leak { color: #f87171; font-weight: 700; }
+    .rail .good { color: #6ee7b7; font-weight: 700; }
+    .reviews-note { margin-top: 12px; border: 1px dashed rgba(255,255,255,.16); border-radius: 14px; padding: 12px 16px; color: #94a3b8; font-size: .83rem; }
+    .reviews-note strong { color: #e2e8f0; }
+    /* CTA */
+    .cta { margin-top: 24px; border: 1px solid rgba(245,158,11,.35); background: linear-gradient(180deg, rgba(245,158,11,.1), rgba(245,158,11,.03)); border-radius: 18px; padding: clamp(18px, 3vw, 28px); }
+    .cta h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; color: #fff; }
+    .cta .cta-sub { color: #cbd5e1; font-size: .9rem; margin: 0 0 16px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+    .btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f59e0b; color: #111827; font-weight: 800; font-size: 1rem; padding: 15px 22px; border-radius: 12px; text-decoration: none; flex: 1 1 280px; }
+    .btn-call:hover { background: #fbbf24; }
+    .btn-rail { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); color: #fff; font-weight: 700; font-size: .92rem; padding: 14px 18px; border-radius: 12px; text-decoration: none; }
+    .btn-rail:hover { background: rgba(255,255,255,.08); }
+    .cb-form { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
+    .cb-form .lbl { font-size: .8rem; color: #94a3b8; font-weight: 700; margin-bottom: 8px; display: block; }
+    .cb-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cb-row input { flex: 1 1 180px; min-width: 0; background: #0a0f1c; border: 1px solid rgba(255,255,255,.18); color: #fff; border-radius: 11px; padding: 13px 14px; font: inherit; font-size: 1rem; }
+    .cb-row input:focus { outline: 2px solid #f59e0b; outline-offset: 1px; }
+    .cb-row button { flex: 1 1 200px; background: #fff; color: #0f172a; border: 0; border-radius: 11px; padding: 13px 18px; font: inherit; font-weight: 800; font-size: .95rem; cursor: pointer; }
+    .cb-row button:disabled { opacity: .5; cursor: wait; }
+    .cb-msg { min-height: 20px; margin: 10px 0 0; font-size: .85rem; color: #94a3b8; }
+    .cb-msg.err { color: #fca5a5; }
+    .cb-msg.ok { color: #6ee7b7; }
+    .fine { color: #64748b; font-size: .76rem; margin-top: 8px; }
+    /* footer */
+    footer { padding: 28px 0 40px; text-align: center; color: #64748b; font-size: .82rem; border-top: 1px solid rgba(255,255,255,.06); margin-top: 40px; }
+    footer a { color: #94a3b8; }
+    /* mobile */
+    @media (max-width: 760px) {
+      .top-nav { flex-wrap: wrap; }
+      .brand img { height: 38px; }
+      .niche-grid { grid-template-columns: repeat(2, 1fr); }
+      .opts { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: 1fr; gap: 18px; }
+      .rails { grid-template-columns: 1fr; }
+      .ring { width: 156px; height: 156px; }
+      .ring .num { font-size: 2.6rem; }
+      .nav-phone { font-size: .8rem; padding: 7px 12px; }
+      .es-badge { font-size: .76rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .q.active, #results.show { animation: none; }
+      .progress span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <header class="top-nav">
+      <a class="brand" href="https://atlasbiznow.com/" aria-label="AtlasBizNow">
+        <img src="assets/abn-logo.png" alt="AtlasBizNow" width="520" height="104">
+      </a>
+      <div class="nav-right">
+        <a class="es-badge" href="https://atlasbiznow.com/free-consultation/" target="_blank" rel="noopener" lang="es">¡Hablamos Español!</a>
+        <a class="nav-phone" href="tel:+19525928527">(952) 592-8527</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Free 45-Second Readiness Check</span>
+      <h1>How many leads does your business <span class="gold">lose after 5 PM?</span></h1>
+      <p>Six quick taps. You get a 0–100 lead-readiness score, the estimated monthly revenue at risk, and which of the four ABN conversion rails closes each gap.</p>
+      <p class="meta">No email required · No signup · Works for roofers, med spas, dental &amp; home services</p>
+    </section>
+
+    <main class="panel" aria-labelledby="checker-title">
+      <h2 id="checker-title">Google &amp; Lead Readiness Check</h2>
+      <p class="step-sub" id="step-sub">Pick your trade to start.</p>
+      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <!-- Niche picker -->
+      <div id="niche-step">
+        <div class="niche-grid" role="group" aria-label="Choose your trade">
+          <button type="button" class="niche-btn" data-niche="roofer" aria-pressed="false">Roofers</button>
+          <button type="button" class="niche-btn" data-niche="medspa" aria-pressed="false">Med Spas</button>
+          <button type="button" class="niche-btn" data-niche="dental" aria-pressed="false">Dental</button>
+          <button type="button" class="niche-btn" data-niche="home" aria-pressed="false">Home Services</button>
+        </div>
+        <p class="niche-note">Your trade sets the value tiers on the last question. Everything else is the same.</p>
+      </div>
+
+      <!-- Questions rendered by JS -->
+      <div id="q-root"></div>
+      <div id="results" aria-live="polite"></div>
+    </main>
+
+    <footer>
+      © <span id="year">2026</span> AtlasBizNow · <a href="https://atlasbiznow.com/price-list/" target="_blank" rel="noopener">See the four conversion rails</a> · (952) 592-8527
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    var WEBHOOK = "https://mac-mini.tail6b6cdb.ts.net/api/webhook/speed-to-lead";
+    var FALLBACK_PHONE = "+19525928527";
+    var FALLBACK_DISPLAY = "(952) 592-8527";
+    var CAL = "https://atlasbiznow.com/price-list/";
+
+    // Missed-opportunity volume assumptions (monthly) — printed on the results screen.
+    var VOLUME = { callback: 8, afterhours: 10, comments: 6, web: 4 };
+    var CLOSE_RATE = 0.25;
+
+    var NICHES = {
+      roofer: {
+        name: "roofing",
+        valueQuestion: "What is your average roofing job value?",
+        tiers: [
+          { label: "$300 — repair or patch", value: 300 },
+          { label: "$800 — small job", value: 800 },
+          { label: "$2,500 — roof section", value: 2500 },
+          { label: "$5,000+ — full replacement", value: 5000 }
+        ]
+      },
+      medspa: {
+        name: "med spa",
+        valueQuestion: "What is your average treatment value?",
+        tiers: [
+          { label: "$300 — single service", value: 300 },
+          { label: "$800 — treatment package", value: 800 },
+          { label: "$2,500 — laser or body package", value: 2500 },
+          { label: "$5,000+ — membership or surgical package", value: 5000 }
+        ]
+      },
+      dental: {
+        name: "dental",
+        valueQuestion: "What is your average patient case value?",
+        tiers: [
+          { label: "$300 — cleaning or single restoration", value: 300 },
+          { label: "$800 — multi-surface restoration", value: 800 },
+          { label: "$2,500 — implant or multi-unit case", value: 2500 },
+          { label: "$5,000+ — full smile case", value: 5000 }
+        ]
+      },
+      home: {
+        name: "home services",
+        valueQuestion: "What is your average job value?",
+        tiers: [
+          { label: "$300 — service call", value: 300 },
+          { label: "$800 — repair", value: 800 },
+          { label: "$2,500 — system install", value: 2500 },
+          { label: "$5,000+ — whole-home project", value: 5000 }
+        ]
+      }
+    };
+
+    // Scoring weights: callback 30%, after-hours 30%, comments 15%, reviews 15%, web 10%.
+    var QUESTIONS = [
+      {
+        id: "callback", weight: 0.30, rail: 1, volKey: "callback",
+        title: "When a web or ad lead comes in, how fast do you call them back?",
+        options: [
+          { label: "Under 60 seconds", score: 100 },
+          { label: "5–15 minutes", score: 60 },
+          { label: "1+ hour", score: 25 },
+          { label: "Next day", score: 0 }
+        ]
+      },
+      {
+        id: "afterhours", weight: 0.30, rail: 2, volKey: "afterhours",
+        title: "What happens to calls at 6:15 PM or during lunch?",
+        options: [
+          { label: "Answered live and booked", score: 100 },
+          { label: "Voicemail", score: 40 },
+          { label: "Missed, no answer", score: 0 }
+        ]
+      },
+      {
+        id: "comments", weight: 0.15, rail: 3, volKey: "comments",
+        title: "When someone comments on your social posts asking about price or availability, what happens?",
+        options: [
+          { label: "They get a DM booking link right away", score: 100 },
+          { label: "Someone replies by hand later", score: 45 },
+          { label: "Nothing happens", score: 0 }
+        ]
+      },
+      {
+        id: "reviews", weight: 0.15, rail: 3, volKey: null,
+        title: "How many new Google reviews did your business get in the last 30 days?",
+        options: [
+          { label: "10 or more", score: 100 },
+          { label: "3–9", score: 60 },
+          { label: "0–2", score: 20 }
+        ]
+      },
+      {
+        id: "web", weight: 0.10, rail: 4, volKey: "web",
+        title: "When someone fills out your website form after hours, what happens?",
+        options: [
+          { label: "They get a booking link or callback in seconds", score: 100 },
+          { label: "Someone replies the next morning", score: 40 },
+          { label: "The form goes nowhere", score: 0 }
+        ]
+      }
+    ];
+
+    var RAILS = {
+      1: { name: "Speed-to-Lead Voice Callback", fix: "Every web and ad lead called back in under 15 seconds and booked onto your calendar." },
+      2: { name: "24/7 Inbound Receptionist (Annie)", fix: "Every missed, busy, or after-hours call answered with zero hold times and booked directly." },
+      3: { name: "Social + Comment-to-DM Automated Vouchers", fix: "3x/week posts Mon/Wed/Fri on FB, IG and GMB, with instant Comment-to-DM booking vouchers." },
+      4: { name: "Smart Web Concierge", fix: "Engages site visitors 24/7, answers FAQs, and captures the consult before they bounce." }
+    };
+
+    var state = { niche: null, qIndex: 0, answers: {} };
+    var qRoot = document.getElementById("q-root");
+    var resultsEl = document.getElementById("results");
+    var subEl = document.getElementById("step-sub");
+    var barEl = document.getElementById("progress-bar");
+    var nicheStep = document.getElementById("niche-step");
+
+    function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+    function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+    function buildQuestions() {
+      qRoot.innerHTML = "";
+      var valueQuestion = {
+        id: "value", weight: 0, rail: 0, volKey: null,
+        title: NICHES[state.niche].valueQuestion,
+        options: NICHES[state.niche].tiers.map(function (t) { return { label: t.label, score: t.value }; })
+      };
+      var all = QUESTIONS.concat([valueQuestion]);
+      all.forEach(function (q, idx) {
+        var wrap = document.createElement("section");
+        wrap.className = "q";
+        wrap.id = "q-" + q.id;
+        wrap.setAttribute("aria-labelledby", "q-title-" + q.id);
+
+        var head = document.createElement("div");
+        head.className = "q-head";
+        var num = document.createElement("span");
+        num.className = "q-num";
+        num.textContent = "Question " + (idx + 1) + " of " + all.length;
+        head.appendChild(num);
+
+        var h3 = document.createElement("h3");
+        h3.id = "q-title-" + q.id;
+        h3.textContent = q.title;
+
+        var opts = document.createElement("div");
+        opts.className = "opts";
+        opts.setAttribute("role", "radiogroup");
+        opts.setAttribute("aria-labelledby", h3.id);
+
+        q.options.forEach(function (opt) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.setAttribute("role", "radio");
+          b.setAttribute("aria-checked", "false");
+          b.dataset.q = q.id;
+          b.dataset.score = String(opt.score);
+          var dot = document.createElement("span");
+          dot.className = "dot";
+          var txt = document.createElement("span");
+          txt.textContent = opt.label;
+          b.appendChild(dot);
+          b.appendChild(txt);
+          b.addEventListener("click", function () { choose(q.id, opt, b); });
+          opts.appendChild(b);
+        });
+
+        var nav = document.createElement("div");
+        nav.className = "q-nav";
+        var back = document.createElement("button");
+        back.type = "button";
+        back.className = "back-btn";
+        back.textContent = "← Back";
+        back.addEventListener("click", function () { goTo(state.qIndex - 1); });
+        var hint = document.createElement("span");
+        hint.className = "q-hint";
+        hint.textContent = idx === all.length - 1 ? "Last one — your score is next." : "Tap one answer to continue.";
+        nav.appendChild(back);
+        nav.appendChild(hint);
+
+        wrap.appendChild(head);
+        wrap.appendChild(h3);
+        wrap.appendChild(opts);
+        wrap.appendChild(nav);
+        qRoot.appendChild(wrap);
+      });
+      state.qIndex = 0;
+      showQuestion(0);
+    }
+
+    function choose(qid, opt, btn) {
+      state.answers[qid] = { label: opt.label, score: opt.score };
+      var group = btn.parentElement;
+      Array.prototype.forEach.call(group.querySelectorAll(".opt"), function (b) {
+        b.setAttribute("aria-checked", b === btn ? "true" : "false");
+      });
+      // auto-advance after a short beat so the tap feels acknowledged
+      window.setTimeout(function () { advance(); }, 140);
+    }
+
+    function totalQuestions() { return QUESTIONS.length + 1; }
+
+    function showQuestion(i) {
+      var all = qRoot.querySelectorAll(".q");
+      if (i < 0) i = 0;
+      if (i >= all.length) { renderResults(); return; }
+      Array.prototype.forEach.call(all, function (el, idx) {
+        el.classList.toggle("active", idx === i);
+      });
+      state.qIndex = i;
+      barEl.style.width = Math.round(((i) / all.length) * 100) + "%";
+      subEl.textContent = "Question " + (i + 1) + " of " + all.length + " · " + NICHES[state.niche].name;
+      var active = all[i];
+      var y = active.getBoundingClientRect().top + window.pageYOffset - 90;
+      if (y < window.pageYOffset) window.scrollTo({ top: y, behavior: "smooth" });
+    }
+
+    function goTo(i) { showQuestion(i); }
+
+    function advance() {
+      if (state.qIndex >= totalQuestions() - 1) {
+        // last question answered -> show results
+        var qids = QUESTIONS.map(function (q) { return q.id; }).concat(["value"]);
+        var done = qids.every(function (id) { return state.answers[id]; });
+        if (done) { renderResults(); }
+        return;
+      }
+      showQuestion(state.qIndex + 1);
+    }
+
+    function compute() {
+      var score = 0;
+      var rays = [];
+      QUESTIONS.forEach(function (q) {
+        var a = state.answers[q.id];
+        var s = a ? a.score : 0;
+        score += q.weight * s;
+        if (q.volKey) {
+          var missed = (1 - s / 100) * VOLUME[q.volKey];
+          rays.push({ rail: q.rail, s: s, missed: missed, leak: missed * CLOSE_RATE * state.answers.value.score });
+        }
+      });
+      var totalLeak = rays.reduce(function (acc, r) { return acc + r.leak; }, 0);
+      return { score: Math.round(score), rays: rays, leak: totalLeak };
+    }
+
+    function labelFor(score) {
+      if (score >= 85) return "Protected";
+      if (score >= 60) return "Minor leaks";
+      if (score >= 35) return "Leaking";
+      return "Wide open";
+    }
+
+    function renderResults() {
+      var res = compute();
+      var tier = labelFor(res.score);
+      var avg = state.answers.value.score;
+
+      var railsBy = {};
+      res.rays.forEach(function (r) { railsBy[r.rail] = r; });
+
+      var railCards = "";
+      [1, 2, 3, 4].forEach(function (id) {
+        var r = railsBy[id];
+        var rail = RAILS[id];
+        var cls = r.s >= 85 ? "ok" : (r.s >= 45 ? "mid" : "gap");
+        var pill = r.s >= 85 ? "Covered" : (r.s >= 45 ? "Partial" : "Gap");
+        var detail = r.s >= 85
+          ? '<span class="good">No leak found on this rail.</span>'
+          : '<span class="leak">' + money(r.leak) + '/mo at risk</span> — about ' + (Math.round(r.missed * 10) / 10) + ' missed inquiries a month.';
+        railCards += '<article class="rail">' +
+          '<div class="rail-top"><span class="rail-name">Rail ' + id + ' · ' + rail.name + '</span><span class="pill ' + cls + '">' + pill + '</span></div>' +
+          '<p>' + rail.fix + ' ' + detail + '</p>' +
+          '</article>';
+      });
+
+      var reviews = state.answers.reviews.score;
+      var reviewNote = reviews >= 85
+        ? "Google reviews: 10+ new in the last 30 days. Rail 3 feeds that habit with 3x/week Google Business posts."
+        : (reviews >= 60
+          ? "Google reviews: 3–9 new in the last 30 days. Rail 3 feeds that habit with 3x/week Google Business posts."
+          : "Google reviews: 0–2 new in the last 30 days. Rail 3 feeds that habit with 3x/week Google Business posts on Mon/Wed/Fri.");
+
+      resultsEl.innerHTML =
+        '<div class="score-grid">' +
+          '<div class="ring-wrap">' +
+            '<div class="ring" style="--p: ' + res.score + '" role="img" aria-label="Readiness score ' + res.score + ' out of 100">' +
+              '<div class="ring-inner"><div class="num">' + res.score + '</div><div class="den">/ 100</div></div>' +
+            '</div>' +
+            '<div class="score-label" id="score-label">' + tier + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="leak-box">' +
+              '<div class="kick">Estimated monthly revenue at risk</div>' +
+              '<div class="amount">' + money(res.leak) + ' <span>/ month</span></div>' +
+              '<p class="assume">Estimate: missed inquiries across web/ad leads, after-hours calls, social comments and website forms × 25% close rate × your average value of ' + money(avg) + '. Monthly volumes used: 8 web/ad leads, 10 after-hours calls, 6 comments, 4 form fills. This is an estimate, not a guarantee.</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rails">' + railCards + '</div>' +
+        '<div class="reviews-note">' + reviewNote + '</div>' +
+        '<div class="cta">' +
+          '<h3>See the fix live on your own phone</h3>' +
+          '<p class="cta-sub">Call our 24/7 receptionist demo and hear it answer, qualify and book. Or drop your number and Annie dials you within 15 seconds.</p>' +
+          '<div class="cta-btns">' +
+            '<a class="btn-call" href="tel:' + FALLBACK_PHONE + '">📞 Call our live 24/7 receptionist demo: ' + FALLBACK_DISPLAY + '</a>' +
+            '<a class="btn-rail" href="' + CAL + '" target="_blank" rel="noopener">See the four rails →</a>' +
+          '</div>' +
+          '<form class="cb-form" id="cb-form" novalidate>' +
+            '<label class="lbl" for="cb-phone">Or get a callback in under 60 seconds</label>' +
+            '<div class="cb-row">' +
+              '<input type="text" id="cb-name" name="name" autocomplete="given-name" placeholder="First name" aria-label="First name">' +
+              '<input type="tel" id="cb-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Mobile number (555) 000-0000" aria-label="Mobile number" required>' +
+              '<button type="submit" id="cb-btn">Call me in 60 seconds</button>' +
+            '</div>' +
+            '<p class="cb-msg" id="cb-msg" role="status" aria-live="polite"></p>' +
+            '<p class="fine">One demo call per number. Standard call rates may apply. Prefer to talk now? ' + FALLBACK_DISPLAY + '.</p>' +
+          '</form>' +
+        '</div>';
+
+      resultsEl.classList.add("show");
+      barEl.style.width = "100%";
+      subEl.textContent = "Your readiness check is ready.";
+      nicheStep.style.display = "none";
+      var all = qRoot.querySelectorAll(".q");
+      Array.prototype.forEach.call(all, function (el) { el.classList.remove("active"); });
+      var y = resultsEl.getBoundingClientRect().top + window.pageYOffset - 20;
+      window.scrollTo({ top: y, behavior: "smooth" });
+
+      wireCallbackForm();
+    }
+
+    // ---------- callback form ----------
+    function normalizePhone(input) {
+      var digits = String(input).replace(/\D/g, "");
+      if (digits.length === 10) return "+1" + digits;
+      if (digits.length === 11 && digits.charAt(0) === "1") return "+" + digits;
+      return null;
+    }
+
+    function wireCallbackForm() {
+      var form = document.getElementById("cb-form");
+      if (!form) return;
+      var nameEl = document.getElementById("cb-name");
+      var phoneEl = document.getElementById("cb-phone");
+      var btn = document.getElementById("cb-btn");
+      var msg = document.getElementById("cb-msg");
+
+      function show(text, cls) { msg.textContent = text; msg.className = "cb-msg" + (cls ? " " + cls : ""); }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (btn.disabled) return;
+        var cleanName = nameEl.value.trim() || "Readiness Check";
+        var e164 = normalizePhone(phoneEl.value);
+        if (!e164) { show("Enter a 10-digit US mobile number.", "err"); return; }
+
+        show("Starting your callback…", "");
+        btn.disabled = true;
+        btn.textContent = "Calling you…";
+
+        var payload = {
+          client_id: "abn_internal",
+          lead_name: cleanName,
+          lead_phone: e164,
+          service_requested: "Google & Lead Readiness Check"
+        };
+
+        function postOnce() {
+          var ctrl = new AbortController();
+          var timer = window.setTimeout(function () { ctrl.abort(); }, 12000);
+          return fetch(WEBHOOK, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            cache: "no-store",
+            signal: ctrl.signal
+          }).finally(function () { window.clearTimeout(timer); });
+        }
+
+        postOnce().catch(function () { return postOnce(); })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json().catch(function () { return {}; });
+          })
+          .then(function (data) {
+            btn.disabled = false;
+            btn.textContent = "Call me in 60 seconds";
+            if (data && data.status === "throttled") {
+              show(data.message || ("Demo limit reached. Call us directly at " + FALLBACK_DISPLAY + "."), "err");
+              return;
+            }
+            show("Calling your phone now — keep it close. Annie asks two quick questions.", "ok");
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "Call me in 60 seconds";
+            show("We couldn't reach the calling line. Call us directly at " + FALLBACK_DISPLAY + " and we'll start your demo by hand.", "err");
+          });
+      });
+
+      phoneEl.addEventListener("input", function () { if (msg.classList.contains("err")) show("", ""); });
+    }
+
+    // ---------- niche picker ----------
+    Array.prototype.forEach.call(document.querySelectorAll(".niche-btn"), function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(document.querySelectorAll(".niche-btn"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        state.niche = b.dataset.niche;
+        state.answers = {};
+        resultsEl.classList.remove("show");
+        resultsEl.innerHTML = "";
+        nicheStep.style.display = "none";
+        buildQuestions();
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
