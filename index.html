@@ -96,6 +96,8 @@
     .rail p { color: #94a3b8; font-size: .83rem; margin: 8px 0 0; line-height: 1.5; }
     .rail .leak { color: #f87171; font-weight: 700; }
     .rail .good { color: #6ee7b7; font-weight: 700; }
+    .rail-go { display: inline-block; margin-top: 10px; font-size: .8rem; font-weight: 800; color: #fbbf24; text-decoration: none; }
+    .rail-go:hover { text-decoration: underline; }
     .reviews-note { margin-top: 12px; border: 1px dashed rgba(255,255,255,.16); border-radius: 14px; padding: 12px 16px; color: #94a3b8; font-size: .83rem; }
     .reviews-note strong { color: #e2e8f0; }
     /* CTA */
@@ -103,8 +105,12 @@
     .cta h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; color: #fff; }
     .cta .cta-sub { color: #cbd5e1; font-size: .9rem; margin: 0 0 16px; }
     .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
-    .btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f59e0b; color: #111827; font-weight: 800; font-size: 1rem; padding: 15px 22px; border-radius: 12px; text-decoration: none; flex: 1 1 280px; }
-    .btn-call:hover { background: #fbbf24; }
+    .cta-pick { border: 1px solid rgba(245,158,11,.3); background: rgba(2,6,23,.35); border-radius: 12px; padding: 12px 14px; color: #e2e8f0; font-size: .86rem; line-height: 1.45; margin: 0 0 14px; }
+    .cta-pick strong { color: #fbbf24; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f59e0b; color: #111827; font-weight: 800; font-size: 1.02rem; padding: 15px 22px; border-radius: 12px; text-decoration: none; flex: 1 1 100%; }
+    .btn-primary:hover { background: #fbbf24; }
+    .btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); color: #fff; font-weight: 700; font-size: .92rem; padding: 14px 18px; border-radius: 12px; text-decoration: none; flex: 1 1 240px; }
+    .btn-call:hover { background: rgba(255,255,255,.08); }
     .btn-rail { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); color: #fff; font-weight: 700; font-size: .92rem; padding: 14px 18px; border-radius: 12px; text-decoration: none; }
     .btn-rail:hover { background: rgba(255,255,255,.08); }
     .cb-form { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
@@ -195,7 +201,10 @@
     var WEBHOOK = "https://mac-mini.tail6b6cdb.ts.net/api/webhook/speed-to-lead";
     var FALLBACK_PHONE = "+19525928527";
     var FALLBACK_DISPLAY = "(952) 592-8527";
-    var CAL = "https://atlasbiznow.com/price-list/";
+    var PRICE_LIST = "https://atlasbiznow.com/price-list/";
+    var AGREE = "https://atlasbiznow.com/free-consultation/agreement/";
+    var RAIL_KEY = { 1: "voice", 2: "receptionist", 3: "social", 4: "website" };
+    function agreeUrl(railId) { return AGREE + "?services=" + RAIL_KEY[railId]; }
 
     // Missed-opportunity volume assumptions (monthly) — printed on the results screen.
     var VOLUME = { callback: 8, afterhours: 10, comments: 6, web: 4 };
@@ -451,7 +460,20 @@
       var avg = state.answers.value.score;
 
       var railsBy = {};
-      res.rays.forEach(function (r) { railsBy[r.rail] = r; });
+      var topLeak = null;
+      res.rays.forEach(function (r) {
+        railsBy[r.rail] = r;
+        if (!topLeak || r.leak > topLeak.leak) topLeak = r;
+      });
+      var hasLeak = !!(topLeak && topLeak.leak >= 1);
+      var primaryHref = hasLeak ? agreeUrl(topLeak.rail) : PRICE_LIST;
+      var primaryLabel = hasLeak ? 'Close my biggest leak — start with Rail ' + topLeak.rail + ' →' : 'See all four rails →';
+      var pickLine = hasLeak
+        ? 'Your biggest leak: <strong>Rail ' + topLeak.rail + ' — ' + RAILS[topLeak.rail].name + '</strong> · ' + money(topLeak.leak) + '/mo at risk. Start there; add any other rails on the next screen.'
+        : 'All four rails are covered. Compare them in case you want to add one.';
+      var secondaryRail = hasLeak
+        ? '<a class="btn-rail" href="' + PRICE_LIST + '" target="_blank" rel="noopener">Compare all four rails →</a>'
+        : '';
 
       var railCards = "";
       [1, 2, 3, 4].forEach(function (id) {
@@ -465,6 +487,7 @@
         railCards += '<article class="rail">' +
           '<div class="rail-top"><span class="rail-name">Rail ' + id + ' · ' + rail.name + '</span><span class="pill ' + cls + '">' + pill + '</span></div>' +
           '<p>' + rail.fix + ' ' + detail + '</p>' +
+          '<a class="rail-go" href="' + agreeUrl(id) + '">Start with Rail ' + id + ' →</a>' +
           '</article>';
       });
 
@@ -494,18 +517,20 @@
         '<div class="rails">' + railCards + '</div>' +
         '<div class="reviews-note">' + reviewNote + '</div>' +
         '<div class="cta">' +
-          '<h3>See the fix live on your own phone</h3>' +
-          '<p class="cta-sub">Call our 24/7 receptionist demo and hear it answer, qualify and book. Or drop your number and Annie dials you within 15 seconds.</p>' +
+          '<h3>' + (hasLeak ? 'Close your biggest leak first' : 'See the four conversion rails') + '</h3>' +
+          '<p class="cta-sub">Pick the rail that matches your gap, add any others on the next screen, or hear the fix live on your own phone.</p>' +
+          '<div class="cta-pick">' + pickLine + '</div>' +
           '<div class="cta-btns">' +
+            '<a class="btn-primary" href="' + primaryHref + '">' + primaryLabel + '</a>' +
+            secondaryRail +
             '<a class="btn-call" href="tel:' + FALLBACK_PHONE + '">📞 Call our live 24/7 receptionist demo: ' + FALLBACK_DISPLAY + '</a>' +
-            '<a class="btn-rail" href="' + CAL + '" target="_blank" rel="noopener">See the four rails →</a>' +
           '</div>' +
           '<form class="cb-form" id="cb-form" novalidate>' +
-            '<label class="lbl" for="cb-phone">Or get a callback in under 60 seconds</label>' +
+            '<label class="lbl" for="cb-phone">Or get a callback in under 15 seconds</label>' +
             '<div class="cb-row">' +
               '<input type="text" id="cb-name" name="name" autocomplete="given-name" placeholder="First name" aria-label="First name">' +
               '<input type="tel" id="cb-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Mobile number (555) 000-0000" aria-label="Mobile number" required>' +
-              '<button type="submit" id="cb-btn">Call me in 60 seconds</button>' +
+              '<button type="submit" id="cb-btn">Call me in 15 seconds</button>' +
             '</div>' +
             '<p class="cb-msg" id="cb-msg" role="status" aria-live="polite"></p>' +
             '<p class="fine">One demo call per number. Standard call rates may apply. Prefer to talk now? ' + FALLBACK_DISPLAY + '.</p>' +
@@ -579,7 +604,7 @@
           })
           .then(function (data) {
             btn.disabled = false;
-            btn.textContent = "Call me in 60 seconds";
+            btn.textContent = "Call me in 15 seconds";
             if (data && data.status === "throttled") {
               show(data.message || ("Demo limit reached. Call us directly at " + FALLBACK_DISPLAY + "."), "err");
               return;
@@ -588,7 +613,7 @@
           })
           .catch(function () {
             btn.disabled = false;
-            btn.textContent = "Call me in 60 seconds";
+            btn.textContent = "Call me in 15 seconds";
             show("We couldn't reach the calling line. Call us directly at " + FALLBACK_DISPLAY + " and we'll start your demo by hand.", "err");
           });
       });
